@@ -2,7 +2,7 @@
 const cart = [];
 
 function addToCart(product) {
-  const existing = cart.find(item => item.id = product.id);
+  const existing = cart.find(item => item.id === product.id);
   if (existing) {
     existing.qty += 1;
   } else {
@@ -29,6 +29,6 @@ function getCartTotal() {
 }
 
 function renderCart() {
-  document.getElementById("cart-count").textContent = cart.length;
+  document.getElementById("cart-count").textContent = cart.reduce((sum, item) => sum + item.qty, 0);
   document.getElementById("cart-total").textContent = "₹" + getCartTotal().toFixed(2);
 }
