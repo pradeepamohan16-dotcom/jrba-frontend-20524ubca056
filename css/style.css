@@ -1,0 +1,133 @@
+/* AI-assisted (Claude), checked by me */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap");
+
+:root {
+  --green: #2E7D32;
+  --cream: #FFF8E1;
+  --text: #1B1B1B;
+  --forest: #1F3D2B;
+  --millet: #E0A82E;
+  --white: #FFFFFF;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, sans-serif;
+  line-height: 1.6;
+  background: var(--cream);
+  color: var(--text);
+}
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, .brand { font-family: "Fraunces", Georgia, serif; }
+
+/* Header */
+.site-header {
+  background: var(--forest);
+  color: var(--white);
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--millet); }
+nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+nav a { color: var(--white); text-decoration: none; font-weight: 500; }
+nav a:hover { color: var(--millet); }
+.cart { margin: 0; font-weight: 700; }
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(224,168,46,0.35) 0 6px, transparent 7px),
+    radial-gradient(circle at 80% 70%, rgba(224,168,46,0.25) 0 10px, transparent 11px),
+    radial-gradient(circle at 60% 15%, rgba(224,168,46,0.2) 0 4px, transparent 5px),
+    var(--forest);
+  color: var(--white);
+  padding: 3.5rem 1.2rem;
+}
+.hero h1 {
+  font-size: clamp(2rem, 7vw, 3.8rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+  max-width: 14ch;
+}
+.hero p { font-size: 1.15rem; max-width: 40ch; margin: 0 0 1.5rem; }
+
+/* Sections */
+section { padding: 2rem 1.2rem; }
+h2 { font-size: 1.8rem; margin: 0 0 1rem; color: var(--green); }
+#about { background: var(--white); }
+
+/* Buttons */
+.button, button {
+  display: inline-block;
+  background: var(--millet);
+  color: var(--text);
+  border: 2px solid var(--millet);
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover, button:hover { filter: brightness(0.95); }
+button:disabled { background: #D9D9D9; border-color: #D9D9D9; color: #444; cursor: not-allowed; }
+
+/* Search and filters */
+label { font-weight: 700; display: block; margin-bottom: 0.3rem; }
+input[type="search"] {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  border: 2px solid var(--forest);
+  border-radius: 999px;
+  background: var(--white);
+}
+#filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+#filter-buttons button { background: var(--white); border-color: var(--forest); color: var(--forest); }
+#filter-buttons button[aria-pressed="true"] { background: var(--forest); color: var(--white); }
+#result-count, #status { font-weight: 500; }
+
+/* Product grid: mobile first, 1 column */
+#product-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #D5DECB;
+}
+.card img { width: 100%; background: #E4EBD8; }
+.card h3 { font-size: 1.15rem; margin: 0.8rem 1rem 0; color: var(--green); }
+.card p { margin: 0.2rem 1rem; }
+.card p:nth-of-type(1) { color: #4A5D4F; font-size: 0.9rem; }
+.card p:nth-of-type(2) { font-weight: 700; font-size: 1.2rem; }
+.card button { margin: 0.6rem 1rem 1rem; }
+
+@media (min-width: 600px) {
+  #product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 768px) {
+  .site-header { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+@media (min-width: 1024px) {
+  #product-grid { grid-template-columns: repeat(4, 1fr); }
+  section, .hero { padding-left: 3rem; padding-right: 3rem; }
+}
+
+/* Footer */
+footer { background: var(--forest); color: var(--white); padding: 1.5rem 1.2rem; }
+footer p { margin: 0.2rem 0; }
+
+/* Keyboard focus */
+:focus-visible { outline: 3px solid var(--millet); outline-offset: 3px; }
+section :focus-visible { outline-color: var(--text); }
